@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kurban Bayramınız Mübarek Olsun!</title>
+    <style>
+      /* Genel Sayfa Tasarımı */
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+        overflow: hidden;
+      }
+
+      /* Ortadaki Kart Tasarımı */
+      .container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        width: 90%;
+        max-width: 500px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+        transition: color 0.3s;
+      }
+
+      .animal {
+        font-size: 120px;
+        margin: 20px 0;
+        display: inline-block;
+        user-select: none;
+      }
+
+      /* Buton Stilleri */
+      .btn {
+        background-color: #ffb703;
+        color: #023047;
+        border: none;
+        padding: 15px 35px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-radius: 50px;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          background-color 0.2s,
+          opacity 0.3s;
+        box-shadow: 0 4px 15px rgba(255, 183, 3, 0.4);
+        margin-top: 10px;
+      }
+
+      .btn:hover {
+        background-color: #fb8500;
+        transform: translateY(-3px);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      /* Kutlama Mesajı */
+      .message {
+        opacity: 0;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ffb703;
+        margin-top: 25px;
+        transition:
+          opacity 1s ease,
+          transform 1s ease;
+        transform: translateY(20px);
+      }
+
+      /* Animasyonlar */
+      .shake {
+        animation: shake 0.5s;
+      }
+
+      @keyframes shake {
+        0% {
+          transform: translate(1px, 1px) rotate(0deg);
+        }
+        10% {
+          transform: translate(-1px, -2px) rotate(-1deg);
+        }
+        20% {
+          transform: translate(-3px, 0px) rotate(1deg);
+        }
+        30% {
+          transform: translate(3px, 2px) rotate(0deg);
+        }
+        40% {
+          transform: translate(1px, -1px) rotate(1deg);
+        }
+        50% {
+          transform: translate(-1px, 2px) rotate(-1deg);
+        }
+        60% {
+          transform: translate(-3px, 1px) rotate(0deg);
+        }
+        70% {
+          transform: translate(3px, 1px) rotate(-1deg);
+        }
+        80% {
+          transform: translate(-1px, -1px) rotate(1deg);
+        }
+        90% {
+          transform: translate(1px, 2px) rotate(0deg);
+        }
+        100% {
+          transform: translate(1px, -2px) rotate(-1deg);
+        }
+      }
+
+      .pop {
+        animation: pop 0.6s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      @keyframes pop {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.4) rotate(10deg);
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 id="title">Kurban Bayramı Geldi!</h1>
+      <div id="animal" class="animal">🐑</div>
+      <br />
+      <button id="actionBtn" class="btn">Kurbanı Kes</button>
+      <div id="message" class="message">
+        Bayramınız Mübarek Olsun! ✨🎉<br /><span
+          style="
+            font-size: 1rem;
+            color: #fff;
+            font-weight: normal;
+            margin-top: 10px;
+            display: block;
+          "
+          >Sevdiklerinizle mutlu bayramlar dilerim.</span
+        >
+      </div>
+    </div>
+
+    <script>
+      // DOM Elementlerini yakalama
+      const btn = document.getElementById("actionBtn");
+      const animal = document.getElementById("animal");
+      const message = document.getElementById("message");
+      const title = document.getElementById("title");
+
+      // Butona tıklama olayı
+      btn.addEventListener("click", () => {
+        // Butonu tekrar tıklanmaması için devre dışı bırak
+        btn.disabled = true;
+        btn.style.opacity = "0.5";
+        btn.style.cursor = "not-allowed";
+
+        // 1. Aşama: Koyuna titreme animasyonu ekle
+        animal.classList.add("shake");
+
+        // 2. Aşama: Titreme bittikten sonra dönüşüm
+        setTimeout(() => {
+          animal.classList.remove("shake");
+          animal.classList.add("pop"); // Büyüme-küçülme efekti
+
+          // İkonu ete dönüştür
+          animal.textContent = "🥩";
+
+          // Başlığı güncelle
+          title.textContent = "Kurban Kesildi!";
+          title.style.color = "#8ecae6";
+
+          // Buton yazısını değiştir
+          btn.textContent = "Allah Kabul Etsin 🙏";
+
+          // Kutlama mesajını görünür yap
+          message.style.opacity = "1";
+          message.style.transform = "translateY(0)";
+        }, 500); // 500 milisaniye (titreme süresi kadar) bekler
+      });
+    </script>
+  </body>
+</html>
